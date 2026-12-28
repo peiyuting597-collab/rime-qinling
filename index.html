@@ -160,7 +160,7 @@ function herb(x,z,i,scale=1){let y=terrain(x,z)-.036,flowers={3:[.85,.43,.52],6:
 for(let j=0;j<34;j++){let u=[x+(R()-.5)*.72,y,z+(R()-.5)*.74],h=(.22+R()*.31)*scale,k=R()*6,v=plus(u,[cos(k)*.46,1,sin(k)*.46],h)
 u[1]=surface(u[0],u[2])-.056;v=plus(u,[cos(k)*.46,1,sin(k)*.46],h);rod(u,v,.009,.005,[.23,.3,.09],3)
 for(let l=0;l<7;l++){let a=k+l*2.4,b=plus(u,sub(v,u),l*.13),off=[.033*sin(a),0,-.033*cos(a)],tip=plus(b,[cos(a),.6,sin(a)],.14);tri(plus(b,off),plus(b,off,-1),tip,[.2+R()*.15,.29+R()*.12,.075],3)}
-if(co&&j%2)for(let l=0;l<6;l++){let a=l*TAU/6,t=[cos(a)*.055,.034+R()*.03,sin(a)*.055],o=[.023*sin(a),0,-.023*cos(a)];tri(v,plus(plus(v,t),o),plus(plus(v,t),o,-1),co,5)}
+if(co&&j%5===0)for(let l=0;l<6;l++){let a=l*TAU/6,t=[cos(a)*.055,.034+R()*.03,sin(a)*.055],o=[.023*sin(a),0,-.023*cos(a)];tri(v,plus(plus(v,t),o),plus(plus(v,t),o,-1),co,5)}
 }}
 function groundPoint(x,z){let y=terrain(x,z),d=abs(x-path(z)),a=noise(x*.57,z*.57),b=blend(.68,1.62,d+a*.43),g=blend(-.65,.45,noise(x*.49,z*.4)+.2)*(1-blend(3420,3520,profile(z,3))),s=blend(3420,3710,profile(z,3)+noise(x*.35,z*.33)*130+noise(x*1.84,z*1.74)*68)
 return [[x,y,z],unit([terrain(x-.14,z)-terrain(x+.14,z),.28,terrain(x,z-.14)-terrain(x,z+.14)]),[b,g,s],0]}
@@ -185,13 +185,13 @@ flush(true)
 for(let z=-7;z<522;z++){
 let m=width(z),forest=profile(z,3)<3310&&abs(z)>7;
 for(let j=0;j<25;j++){let u=z+R(),d=(R()>.5?1:-1)*(.2+R()*m),x=path(u)+d,r=.035+R()**3*(abs(d)<1.53?.07:abs(d)<3?.53:1.55)
-if(spots.some(o=>abs(o.z-u)<r+.51&&abs(o.x-x)<r+.46)||camps.some(i=>abs(route[i][0]+1.5-u)<r+.6&&abs(d+1.18)<r+.6)||z<8&&x>1.5&&x<7||camps.some(i=>abs(z-route[i][0])<4&&d>1&&d<5.5)||abs(d)>m||abs(d)<1.1&&R()<.4||abs(z-483)<14&&d>3)continue
+if(spots.some(o=>abs(o.z-u)<r+.74&&abs(o.x-x)<r+.74)||camps.some(i=>abs(route[i][0]+1.5-u)<r+.6&&abs(d+1.18)<r+.6)||z<8&&x>1.5&&x<7||camps.some(i=>abs(z-route[i][0])<4&&d>1&&d<5.5)||abs(d)>m||abs(d)<1.1&&R()<.4||abs(z-483)<14&&d>3)continue
 if(z>342&&z<385&&abs(d)>1.9)r*=1.48
 rock(x,terrain(x,u)-r*.16,u,r,r*(.36+R()*.84));if(r>.5)blocks.push([x,u,r*.78])}
-if(forest&&R()<.91||z<0||z<7&&R()<.48){let d=(R()<.5?-1:1)*(3.8+R()*3.3);if(z<10||camps.some(i=>abs(z-route[i][0])<5))d=-abs(d);tree(path(z)+d,z,2+R()*5,profile(z,3)<3110?floor(R()*3):2)}
+if(forest&&R()<.91||z<0||z<7&&R()<.48){let d=(R()<.5?-1:1)*(3.8+R()*3.3);if(z<10||camps.some(i=>abs(z-route[i][0])<5))d=-abs(d);if(!spots.some(o=>hypot(o.x-path(z)-d,o.z-z)<1.12)&&trailGap(path(z)+d,z)>2.4)tree(path(z)+d,z,2+R()*5,profile(z,3)<3110?floor(R()*3):2)}
 if(profile(z,3)<3490)for(let j=0;j<57;j++){
 let u=z+R(),d=(R()<.5?-1:1)*(1.02+R()*min(m,5)),x=path(u)+d,y=terrain(x,u)-.068
-if(z<8&&x>2&&x<7||camps.some(i=>abs(z-route[i][0])<3&&d>1&&d<5)||noise(x*.52,u*.62)<-.2)continue
+if(spots.some(o=>hypot(o.x-x,o.z-u)<.53)||abs(d)<1.45||z<8&&x>2&&x<7||camps.some(i=>abs(z-route[i][0])<3&&d>1&&d<5)||noise(x*.52,u*.62)<-.2)continue
 let l=.13+.24*R(),g=R()*.36+.41
 for(let k=0;k<3;k++){let a=R()*6,b=[x+R()*.22,y,z+R()*.23],off=[l*.65*cos(a),0,l*.65*sin(a)]
 b[2]=u+(b[2]-z)-.11
@@ -210,7 +210,7 @@ for(let j=0;j<6;j++){rod(p(j),q(j),.04,.04,charcoal);rod(p(j),q(j+1),.03,.03,cha
 if(i==16||i==4||i==19)for(let j=0;j<11;j++){let X=x+.7+R()*2,Z=z-1.6+R()*3.2;rock(X,terrain(X,Z),Z,.5+R()*.6,i==16?2+R()*3:1.25)}
 if(i==18)quad([path(z)+2,46,z-13],[path(z)+18,46,z-13],[path(z)+18,46,z+13],[path(z)+2,46,z+13],[.12,.29,.33],7,up)})
 for(let [a,b] of ropes){let p;for(let z=a;z<=b;z+=.5){let x=path(z)+.83,v=[x,terrain(x,z)+.84,z];if(p)rod(p,v,.026,.026,orange);if(z%2==0)rod(plus(v,up,-1.1),plus(v,up,.08),.042,.036,charcoal);p=v}}
-flora.forEach(([z],i)=>{let x=path(z)+(i%2?-1:1)*1.94;if(i<3)tree(x,z,4.7+i*.6,i);else for(let j=0;j<3;j++)herb(x+j*.27,z+j*.38,i,[5,7,10,12].includes(i)?1.66:1)})
+flora.forEach(([z],i)=>{let x=herbBanks[i];if(i<3)tree(x,z,4.7+i*.6,i);else for(let j=0;j<2;j++)herb(x+j*.26*Math.sign(x-path(z)),z+j*.29,i,[5,7,10,12].includes(i)?1.66:1)})
 flush(true)
 }
 
@@ -250,7 +250,7 @@ out vec4 outC;
 uniform vec3 eye,side,topV,forward,origin;
 uniform vec2 lens,size;
 uniform vec3 shelter;
-uniform float tick,wind,cloud,fog,night,wet,snow,lamp;
+uniform float tick,wind,cloud,fog,night,wet,snow,lamp,beam;
 uniform int pass;
 uniform sampler2D atlas,sky,leaves;
 uniform sampler2DShadow depth;
@@ -319,10 +319,20 @@ if(c.x>.5&&c.y>.5){vec2 blade=(c.xy-.5)*2.;if(abs(blade.x-.5)>.495-.29*blade.y*b
  col=mix(col,col*vec3(.19,.27,.43)+vec3(.009,.017,.03),night);
  if(id==6.)col+=base*(.52*night+.055*sin(w.y*51.+w.z*36.+sin(w.x*31.)));
  if(id==3.||id==8.)col+=base*(.207+sh*.135);
+ if(id==12.){
+ float fuzz=hash(floor(w.xy*814.+w.z*195.));
+ col=col*(.87+.18*fuzz)+base*.19+vec3(.17,.135,.095)*sh*pow(max(0.,dot(reflect(r,N),sun)),24.);
+ }
  if(id==11.){vec3 ref=reflect(r,N);col+=vec3(.41,.35,.28)*pow(max(0.,dot(ref,sun)),16.)+vec3(.11,.14,.16)*pow(1.-abs(dot(r,N)),2.);}
  if(id==10.)col=vec3(1.,.86,.54);
  if(length(localP)<2.6)col+=base*vec3(1.,.55,.15)*(.35+.37*night)/(.65+length(localP-vec3(.57,.43,.41)));
  col+=vec3(.52,.57,.66)*wet*pow(max(0.,dot(reflect(r,N),sun)),24.)*sh*.56;
+ if(beam>.5){
+  float cone=dot(r,forward);
+  float focus=beam>1.5?smoothstep(.973,.994,cone):smoothstep(.77,.963,cone);
+  float power=beam>1.5?min(3.4,403./(6.+d*d)):min(2.2,88./(4.+d*d));
+  col+=focus*base*vec3(1.,.93,.76)*power*(.39+.61*max(0.,dot(-r,N)));
+ }
  col+=lamp*base*vec3(1.,.94,.81)*smoothstep(.76,.985,dot(r,forward))*min(1.4,16./(1.+d*d));
  float haze=1.-exp(-d*(.0055+.018*cloud+.086*fog));
  col=mix(col,mist*mix(vec3(1.),vec3(.12,.19,.31),night),max(haze,smoothstep(87.,119.,d)));
@@ -356,7 +366,7 @@ let g=gl,W=g.canvas.width,H=g.canvas.height
 let side=[cos(camYaw),0,-sin(camYaw)],fw=[sin(camYaw)*cos(camPitch),sin(camPitch),cos(camYaw)*cos(camPitch)],tv=cross(fw,side)
 let sy=1.71*zoom;view={side,fw,tv,sy}
 un('shelter',...(inside()?campCenter():[1000,0,0]));un('eye',...eye);un('side',...side);un('topV',...tv);un('forward',...fw);un('lens',sy*H/W,sy);un('size',W,H)
-for(let [k,v] of Object.entries({tick:T,wind:1+weather.wind/24,cloud:weather.cloud,fog:weather.fog,night:dark,wet:weather.rain,snow:weather.snow,lamp:+lamp}))un(k,v)
+for(let [k,v] of Object.entries({tick:T,wind:1+weather.wind/24,cloud:weather.cloud,fog:weather.fog,night:dark,wet:weather.rain,snow:weather.snow,lamp:+lamp,beam:P.beam||0}))un(k,v)
 if(abs(lightZ-eye[2])>12){lightZ=eye[2];un('origin',path(lightZ),profile(lightZ),lightZ);g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,dummy);g.bindFramebuffer(g.FRAMEBUFFER,shade);g.viewport(0,0,1536,1536);g.clear(g.DEPTH_BUFFER_BIT);un('pass',1)
 for(let p of parts)if(p.mn<lightZ+76&&p.mx>lightZ-76)draw(p)
 g.bindFramebuffer(g.FRAMEBUFFER,null);g.bindTexture(g.TEXTURE_2D,depth)}
@@ -435,6 +445,27 @@ function simpleSurface(row,x){
  for(let i=1;i<row.length;i++)if(x<=row[i][0]){let a=row[i-1],b=row[i];return mix(a[1],b[1],clamp((x-a[0])/(b[0]-a[0])))}
  return row.at(-1)[1]
 }
+function drawCrop(g,x,y,s,o){
+ let k=o.type,picked=P.gathered[o.id],wood=k>=1&&k<=4,vine=k===2||k===4
+ if(picked&&!wood&&k!==0)return
+ g.save();g.translate(x,y);g.scale(s,-s)
+ function ellipse(x,y,w,h,a,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,a,0,TAU);g.fill()}
+ function line(x,y,a,b,r,C){g.lineWidth=r;g.strokeStyle=C;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()}
+ if(wood&&k!==1)line(0,0,.04,.99,.048,'#57402b')
+ if(vine)for(let i=0;i<25;i++)line(.037*sin(i)+i*.0016,i/25,.037*sin(i+1)+(i+1)*.0016,(i+1)/25,.01,'#74592b')
+ for(let j=0;j<(wood?19:30);j++){
+  let a=sin(j*5.9+o.id),l=cos(j*1.76),X=wood?a*(k===1?.52:.44):a*(k===7?.43:1.25),Y=wood?.65+l*.28:.46+.34*l
+  let root=wood?(k===1?0:Y*.64):0
+  line(wood?root*.04:X*.6,root,X,Y,.012,wood?'#57422a':'#5c7337')
+  for(let i=0;i<(wood?9:3);i++)ellipse(X+.087*sin(i*4+j),Y+.066*cos(i+j),k===7?.022:wood?.051:.13,wood?.027:.28,k===7?a*.3:i+j,['#62743a','#415a28','#859048','#3d522c'][i%4])
+  if(k>=5||picked||j%3)continue
+  let r=[.083,.026,.014,.013,.024][k]
+  line(X,Y,X,Y-.087,.006,'#675434')
+  if(k===2)for(let i=0;i<14;i++)ellipse(X+sin(i*2.4)*r*(2-i*.11),Y-.092-i*.007,r,r,0,'#383044')
+  else ellipse(X,Y-.09-r,r,r*(k===4?1.45:1.1),.17,k===4?'#a38149':j%2?'#ad3320':'#cd4c23')
+ }
+ g.restore()
+}
 function simpleRender(){
 let g=miniCtx,W=innerWidth,H=innerHeight
 if(!g)return
@@ -469,24 +500,18 @@ for(let j=s0;j<end;j++){
  let color=i===4||i===5?(ice?'#acb4b7':'#937b61'):ice?'#d3d9dd':i<2||i>7?'#545758':h<3370?'#807448':'#716760'
  poly([prev[i],prev[i+1],curr[i+1],curr[i]],color)}
  if(j%2===0)for(let s of [-1,1]){let X=x+s*(1.82+abs(noise(j,s))*2.5),y=simpleSurface(row,X)-.088,treeHere=h<3320&&noise(j*2,s)>.12
- if(treeHere||abs(simpleSurface(row,X-.25)-simpleSurface(row,X+.25))<.23)sprite(X,y,z,treeHere?3.8+sin(z):.56,treeHere?j%3:3)}
+ if(treeHere?abs(X-x)>2.65:abs(simpleSurface(row,X-.25)-simpleSurface(row,X+.25))<.23)sprite(X,y,z,treeHere?3.8+sin(z):.56,treeHere?j%3:3)}
  if(j%18===0)sprite(x-1.55,terrain(x-1.55,z),z,1.84,4)
  prev=curr
 }
-for(let o of spots)if(!P.gathered[o.id])sprite(o.x,simpleSurface(groundCache[round((o.z+10)*2)].row,o.x)-.045,o.z,o.type<5?.87:.52,6+o.type)
+for(let o of spots)if(abs(o.z-eye[2])<36)sprite(o.x,simpleSurface(groundCache[round((o.z+10)*2)].row,o.x)-.015,o.z,heights[o.type],6+o.id)
 for(let i of P.camped){let z=i?route[i][0]:2.35,x=i?path(z)+2.95:4.38;sprite(x,terrain(x,z),z,1.51,5)}
 for(let [a,b] of ropes)for(let z=a;z<b;z+=.5){let x=path(z)+.82,x2=path(z+.5)+.82,y=terrain(x,z)+.83,y2=terrain(x2,z+.5)+.83;poly([[x,y,z],[x2,y2,z+.5],[x2,y2+.065,z+.5],[x,y+.065,z]].map(vtx),'#f79341')}
 items.sort((a,b)=>b[0]-a[0])
 for(let [d,p,c,x,y,s] of items){
  if(p){g.fillStyle=g.strokeStyle=c;g.beginPath();for(let a of p)g.lineTo(...a);g.closePath();g.fill();g.stroke();continue}
  if(c>=6){
-  let kind=c-6
-  g.fillStyle='#3e592f';g.strokeStyle='#35442c';g.lineWidth=max(1,s*.025)
-  for(let j=0;j<12;j++){let dx=sin(j*2.4)*s*.32,dy=s*(.32+.58*(j%5)/5)
-   g.beginPath();g.moveTo(x,y);g.lineTo(x+dx,y-dy);g.stroke()
-   g.fillStyle=j%2?'#738839':'#526636';g.beginPath();g.ellipse(x+dx,y-dy,s*.083,s*.21,j*.64,0,TAU);g.fill()
-   if(kind<5){g.fillStyle=wild[kind][1];g.beginPath();g.arc(x+dx,y-dy,s*.064,0,TAU);g.fill()}}
-  g.lineWidth=1
+  drawCrop(g,x,y,s,spots[c-6])
  }else if(c<4&&leaf.naturalWidth){
  let w=leaf.naturalWidth/2,h=leaf.naturalHeight/2
  if(c!=3){g.fillStyle='#493934';g.fillRect(x-.024*s,y-.96*s,.048*s,s);for(let n=0;n<4;n++){let l=s*(.62-n*.09);g.drawImage(leaf,c%2*w,floor(c/2)*h,w,h,x-l*.5,y-s*(.21+.15*n)-l*.77,l,l*.86)}}
@@ -494,7 +519,7 @@ for(let [d,p,c,x,y,s] of items){
  }else if(c===4){g.fillStyle='#252b2e';g.fillRect(x,y-s,max(1.5,s*.033),s);g.fillStyle='#ed7131';g.fillRect(x-s*.4,y-s,s*.4,s*.12)}
  else if(c===5){g.fillStyle='#ee7029';g.beginPath();g.ellipse(x,y,s,s,0,PI,TAU);g.fill();g.fillStyle='#22252a';g.beginPath();g.ellipse(x,y,s*.54,s*.82,0,PI,TAU);g.fill()}}
 g.fillStyle='rgba(187,202,214,'+clamp(weather.fog*.62+weather.cloud*.17)+')';g.fillRect(0,0,W,H)
-if(dark){g.fillStyle='rgba(5,15,39,'+dark*(lamp?.42:.78)+')';g.fillRect(0,0,W,H)}
+if(dark){g.fillStyle='rgba(5,15,39,'+dark*(lamp||P.beam?.42:.78)+')';g.fillRect(0,0,W,H)}
 }
 
 // Game inventory values. Food effects are simulation units.
@@ -542,19 +567,68 @@ function addItems(){
 }
 function foodState(){
  let previous=loadout.length===28
- while(loadout.length<kit.length)loadout.push(0)
+ while(loadout.length<kit.length){
+ let n=loadout.length
+ loadout.push(n>=torch&&weight()+kit[n][1]<=20?1:0)
+}
+ P.caches=P.caches||{};P.beam=has(torch)?P.beam||0:0
+ scopeOn=false;zoom=1;digAt=-5
  if(previous&&weight()<=19.48){loadout[28]=1;loadout[29]=1;loadout[30]=1}
  P.gathered=P.gathered||{}
 }
-const spots=[3,4.5,10,18,22,29,34,41,44,60,71,83,91,103,110,116,123,129,138,145,150,157,161,169,174,196,205,215,225,232,237,243,249,254,259,262,282,297,311,320,326,331,339,344,350,366,393,401,407,413,418,425,446,456,468,474,480,487,493,512].map((z,id)=>{
- let type=[0,5,1,6,2,7,3,8,4][id%9],x=path(z)+(id%2?1:-1)*(1.16+.16*sin(id*23))
- return {z,x,type,id,y:surface(x,z)}
+// Patches in the game's sheltered basins, not a botanical distribution map.
+const heights=[.24,1.18,1.95,2.75,2.1,.24,.16,.48,.29]
+function trailGap(x,z){
+ let d=99
+ for(let j=-18;j<=18;j++){let dz=j*.21;d=min(d,hypot(path(z+dz)-x,dz))}
+ return d
+}
+function soil(x,z){
+ let h=surface(x,z),rise=0
+ for(let [a,b] of [[.38,0],[-.38,0],[0,.38],[0,-.38]])rise=max(rise,abs(surface(x+a,z+b)-h))
+ return rise
+}
+function findHollows(){
+ let out=[],saved=seed;seed=61251
+ // target distance, species, preferred bank
+ const plots=[[6.9,0,-1],[9.4,4,1],[13,1,-1],[15.5,5,1],[18,2,-1],[20,3,1],[24,6,-1],[29,8,-1],[32,7,1],[27,1,1],[42,8,-1],
+ [67,7,1],[93,7,-1],[99,8,1],[109,7,-1],[119,8,1],[138,7,-1],
+ [149,8,1],[154,1,-1],[156,0,-1],[158,5,1],[162,7,-1],[166,0,-1],[170,1,1],[172,8,1],[175,7,-1],
+ [201,7,-1],[228,8,-1],[233,1,1],[236,0,-1],[239,3,1],[240,6,-1],[242,2,-1],[244,5,1],[247,4,1],[248,0,-1],[251,3,-1],[254,6,-1],[256,1,-1],[258,4,1],[260,2,-1],[262,8,1],[263,5,-1],
+ [284,7,1],[298,7,-1],[317,8,-1],[323,7,1],[328,5,1],[332,8,-1],[337,7,-1],[341,8,1],[347,7,-1],[361,7,-1],[390,7,-1],[399,8,1],[404,7,-1],[409,8,-1],[416,7,1],[423,7,1],[441,7,-1]]
+ for(let [target,type,bank] of plots){
+  let best=Infinity,choice
+  for(let j=0;j<75;j++){
+   let z=target+(R()-.5)*(j<42?3:5.8),side=j<54?bank:-bank
+   let maxD=min(5.9,width(z)*.68),d=mix(min(2.8,maxD),maxD,R()),x=path(z)+d*side
+   let gap=trailGap(x,z),large=type>=2&&type<=4
+   if(gap<(large?2.65:2.18)||ropes.some(([a,b])=>z>a-.25&&z<b+.25))continue
+   if(camps.some(i=>hypot(x-(i?path(route[i][0])+2.95:4.38),z-(i?route[i][0]:2.35))<3.25))continue
+   if(out.some(o=>hypot(o.x-x,o.z-z)<(large||o.type>=2&&o.type<=4?2.25:1.28)))continue
+   let grade=soil(x,z),score=grade*4+abs(z-target)*.18+(bank!=side?.64:0)+abs(gap-(large?3.55:3.12))*.32+noise(x,z)*.15
+   if(score<best){best=score;choice={z,x,type,id:out.length,y:surface(x,z)}}
+  }
+  if(choice)out.push(choice)
+ }
+ seed=saved;return out
+}
+const spots=findHollows()
+const herbBanks=flora.map(([z],i)=>{
+ let choice,score=Infinity
+ for(let s of [-1,1])for(let d=2.65;d<min(6.4,width(z)*.76);d+=.19){
+  let x=path(z)+s*d,gap=trailGap(x,z)
+  let v=abs(gap-3.25)+soil(x,z)*2+(i%2?1:-1)*s*.22+max(0,2.45-gap)*7
+  if(spots.some(o=>hypot(o.x-x,o.z-z)<1.8))v+=5
+  if(camps.some(k=>hypot(x-(k?path(route[k][0])+2.95:4.38),z-(k?route[k][0]:2.35))<2.7))v+=7
+  if(v<score){choice=x;score=v}
+ }
+ return choice
 })
 function nearestCrop(){
- let chosen=null,best=3.45
+ let chosen=null,best=2.1
  for(let o of spots){if(P.gathered[o.id])continue
  let d=hypot(P.x-o.x,P.z-o.z)
- if(d<best){chosen=o;best=d}}
+ if(d<best&&abs(terrain(P.x,P.z)-o.y)<1.95){chosen=o;best=d}}
  return chosen}
 function gather(){
  let o=nearestCrop()
@@ -563,7 +637,7 @@ function gather(){
  let i=wildBase+o.type;loadout[i]++;P.gathered[o.id]=1;lightZ=-200;rustle();save()
  say('已采摘 '+kit[i][0]+' × 1　·　'+(o.type<5?'B 打开背包食用':'K 营地小锅煮食'),3);hud()
 }
-function foodOnly(i){return i==28||i>=48&&i<wildBase||i>=wildBase+5}
+function foodOnly(i){return i==28||i>=48&&i<wildBase||i>=wildBase+5&&i<torch}
 function applyMeal(a){a.forEach((v,j)=>boost(['food','energy','warm','water'][j],v))}
 function eatItem(i){
  if(foodOnly(i)){
@@ -573,7 +647,7 @@ function eatItem(i){
  let a=i>=wildBase?wild[i-wildBase]:provisions[i-28]
  loadout[i]--;applyMeal(i>=wildBase?[a[2],a[3],0,a[4]]:a.slice(3));bag();save();alertNote('已食用 '+a[0])}
 function freshStock(){
- return loadout.map((n,i)=>i>=wildBase&&n?i:null).filter(i=>i!=null)}
+ return loadout.map((n,i)=>i>=wildBase&&i<torch&&n?i:null).filter(i=>i!=null)}
 function mealList(){
  let list=[]
  function add(name,need,stats){
@@ -659,32 +733,121 @@ kitchenAudio.next=0
 // Split each resource into its own draw call so harvested patches disappear.
 function forageGeometry(){
  for(let o of spots){
-  let {x,z,type}=o,col=wild[type][1].slice(1).match(/../g).map(s=>parseInt(s,16)/305),fruit=type<5
-  let preset=seed;seed=(o.id+41)*713
-  for(let j=0;j<(fruit?15:30);j++){
-   let a=j*2.399,bx=x+.18*cos(a)*R(),bz=z+.18*sin(a)*R(),root=[bx,surface(bx,bz)-.055,bz]
-   let h=fruit?(type===0?.34:.62):.29
-   let end=plus(root,[cos(a)*.23,h*(.87+R()*.52),sin(a)*.23])
-   rod(root,end,.012,.005,fruit?[.32,.26,.09]:[.25,.45,.12],4)
-   for(let q=0;q<6;q++){
-    let k=a+q*2.4,v=plus(root,sub(end,root),.29+.13*q),r=.11+.069*R(),mid=plus(v,[cos(k),.26,sin(k)],r*.52),tip=plus(v,[cos(k),type==7?1.7:.52,sin(k)],r)
-    let side=[sin(k),0,-cos(k)],green=[.15+.09*R(),.218+.15*R(),.05+.05*R()]
-    for(let dir of [-1,1]){let e=plus(mid,side,dir*(type==7?.012:.055));quad(v,e,tip,plus(mid,up,.024),green,5)}
-   }
-   if(fruit)for(let n=0;n<(type==2?5:2);n++){
-    let r=type===2?.032:.041+R()*.014,c=plus(end,[.039*cos(n*2.3),-.029*n,.039*sin(n*2.3)])
-    let last
-    for(let u=0;u<=5;u++){
-     let t=PI*u/5,row=[]
-     for(let k=0;k<=8;k++){
-      let b=k*TAU/8,p=plus(c,[sin(t)*cos(b),cos(t)*(type==4?1.34:1),sin(t)*sin(b)],r)
-      row.push(p);if(last&&k)quad(row[k-1],p,last[k],last[k-1],col,5)
-     }last=row
-    }
-    rod(plus(c,up,r*.88),plus(c,up,r*1.32),.022,.002,[.34,.55,.1],5)
+  let {x,z,y,type:k}=o,old=seed;seed=4153*(o.id+1)
+  const wood=[.31,.225,.142],stalk=[.32,.395,.115],stem=(a,b,w=.004,h=.002,c=stalk)=>rod(a,b,w,h,c,4,c===wood?9:2)
+  const base=[x,y-.09,z],polar=(p,a,r,h)=>plus(p,[cos(a)*r,h,sin(a)*r])
+  const roots=(a,r)=>{let p=polar(base,a,r,0);p[1]=surface(p[0],p[2])-.025;return p}
+  let clusters=[]
+  function leaf(p,a,l,w,rise=.1,shape=0){
+   let c=[.125+R()*.126,.245+R()*.157,.056+R()*.06],u=[-sin(a),0,cos(a)],bank=(R()-.5)*.97
+   if(k===3&&R()<.31)c=[.52,.345+R()*.132,.089]
+   let prev=p,last=[p,p],n=shape?8:5
+   for(let i=1;i<=n;i++){
+    let t=i/n,mid=polar(p,a,t*l,l*(rise*t+.183*sin(t*PI)))
+    let f=sin(t*PI)**.68*(shape===1?1.28-t*.7:1)*(shape===2&&i%2?.54:1)
+    for(let j=0;j<2;j++){
+     let s=j*2-1,e=plus(plus(mid,u,s*w*f),up,w*f*(s*bank-.22))
+     quad(prev,last[j],e,mid,c.map(v=>v*(j?.94:1.09)),3);last[j]=e
+    }prev=mid
    }
   }
-  seed=preset;flush(true);parts.at(-1).harvest=o.id
+  function twig(a,b,thick,n,leafsize){
+   stem(a,b,thick,.003,wood)
+   for(let j=0;j<n;j++){
+    let m=plus(a,sub(b,a),.12+.87*j/n),ang=2.4*j+1.2*R(),L=leafsize*(.71+.55*R())
+    let q=polar(m,ang,L*.35,.018)
+    stem(m,q);leaf(q,ang,L,L*(k===4?.48:.39),R()*.84-.48,k===2||k===3?2:1)
+   }
+  }
+  if(k===3){
+   let p=base
+   for(let j=0;j<6;j++){
+    let q=polar(p,2.44*j,.06+R()*.084,.43)
+    stem(p,q,.093-j*.014,.08-j*.014,wood)
+    if(j>=1)for(let s=0;s<2;s++){
+     let a=2.4*j+PI*s+R()*.7,L=(.98+R()*.29)*(1-j*.093),arm=polar(q,a,L*.82,.13+R()*.26)
+     stem(q,arm,.036,.014,wood)
+     for(let i=-2;i<=2;i++){
+      let v=polar(arm,a+i*.78,.23+R()*.37,.14+R()*.37)
+      twig(arm,v,.011,7,.132)
+      if(R()<.47)clusters.push(plus(arm,sub(v,arm),.64))
+     }
+    }p=q
+   }
+   blocks.push([x,z,.13])
+  }else if(k===2||k===4){
+   // Twining liana with a separate host, woody runners and drooping fruit.
+   let trunk=t=>plus(base,[.16*t,2.86*t,.07*t]),vine=t=>polar(trunk(t),17*t,.099-.05*t,0)
+   stem(base,trunk(1),.106,.032,wood)
+   for(let j=1;j<=36;j++)stem(vine((j-1)/36),vine(j/36),.019,.017,wood)
+   for(let j=0;j<7;j++){
+    let t=.38+j*.092,a=j*2.4+.26,p=vine(t),q=polar(p,a,.6+R()*.34,.14+R()*.3)
+    stem(trunk(t),q,.033,.011,wood)
+    let prev=p
+    for(let n=1;n<=6;n++){
+     let m=plus(plus(p,sub(q,p),n/6),up,.038*sin(2.3*n))
+     twig(prev,m,.009,2,.203);prev=m
+     if(n===4||n===6&&k===4)clusters.push(m)
+    }
+    for(let s of [-1,1])twig(q,polar(q,a+.86*s,.33,-.22-R()*.29),.008,6,.189)
+   }
+   blocks.push([x,z,.14])
+  }else if(k===1){
+   for(let j=0;j<8;j++){
+    let a=j*2.4,p=roots(a,.15),h=.66+.48*R()
+    for(let t=1;t<=5;t++){
+     let q=polar(base,a,.022*t*t+.1,h*sin(t*.402))
+     twig(p,q,.009,4,.12);p=q
+     if(t===4||t===5&&j%2)clusters.push(p)
+    }
+   }
+  }else{
+   for(let j=0;j<(k===0?8:5);j++){
+    let p=roots(j*2.4,.34*Math.sqrt(R())),h=heights[k]
+    for(let n=0;n<10;n++){
+     let a=n*2.4+R()*.58,L=h*(.46+.43*R()),tip=polar(p,a,L*.42,L*.73)
+     if(k===0){
+      stem(p,tip)
+      for(let v of [-1,0,1])leaf(tip,a+v*1.1,.087,.036,.05+R()*.48,1)
+      if(n===1||n===4&&j%2)clusters.push(polar(tip,a,.011,.004))
+     }else if(k===7)leaf(p,a,L*.21,.009,3.3+R()*1.6)
+     else if(k===6){
+      let q=polar(p,a,L*1.43,.062+R()*.035);stem(p,q,.005,.002,[.51,.18,.086])
+      for(let m=1;m<5;m++)leaf(plus(p,sub(q,p),m/4),a+(m%2?1:-1),.057,.02,.46)
+     }else leaf(p,a,L,.018+R()*.022,.19+R()*.89,2)
+    }
+   }
+  }
+  if(k<5)flush(true)
+  function oval(c,r,h,col,point=0,n=8){
+   let last
+   for(let i=0;i<=5;i++){
+    let t=i*PI/5,row=[]
+    for(let j=0;j<=n;j++){
+     let a=TAU*j/n,b=sin(t)*(1+point*cos(t)),normal=unit([b*cos(a),cos(t)*r/h,b*sin(a)])
+     let pos=plus(c,[r*b*cos(a),h*cos(t),r*b*sin(a)])
+     row.push([pos,normal])
+     if(i&&j)for(let [v,N] of [row[j-1],row[j],last[j],last[j],last[j-1],row[j-1]])add(v,N,col,12)
+    }last=row
+   }
+  }
+  for(let p of clusters){
+   let r=[.021,.023,.018,.029,.043][k]*(.85+.33*R()),u=polar(p,R()*TAU,.021,k===0?-.03:-.071-R()*.06)
+   if(!k)u[1]=max(u[1],surface(u[0],u[2])+.036)
+   stem(p,u,.0027,.002)
+   if(k===2){
+    for(let j=0;j<19;j++){let v=polar(u,2.399*j,r*(1.76-.077*j),-j*r*.45);oval(v,r,r*1.07,[.115,.08,.173+.12*R()],0,6)}
+   }else if(k===1){
+    oval(u,r,r*1.16,[.61,.044,.09],.28)
+    for(let j=0;j<17;j++)oval(polar(u,j*2.4,r*(1-.019*j),r*(.7-j*.104)),.0085,.009,[.69+R()*.19,.063,.105],0,5)
+   }else{
+    let h=k===4?r*1.46:k===0?r*1.23:r,c=plus(u,up,-h)
+    oval(c,r,h,k===4?[.47+R()*.1,.33,.148]:[.69+R()*.24,.066+.05*R(),.028],k===0?.48:0,10)
+    if(k===0)for(let j=0;j<5;j++)leaf(u,1.257*j,.016,.005,-.4)
+    else stem(plus(c,up,-h),plus(c,up,-h*1.06),.007,.004,wood)
+   }
+  }
+  flush(true);parts.at(-1).harvest=o.id;seed=old
  }
 }
 function stoveProps(){
@@ -717,7 +880,9 @@ const kit=[
 ['保温壶',.47,'露营时冲泡热饮'],['应急保温毯',.09,'一次回暖 +45'],['净水器',.26,'营地补满饮水'],
 ['饮用水',.35,'水分 +32'],['燕麦坚果棒',.07,'饱腹 +22　体力 +14'],['香菇素饭',.33,'饱腹 +55　体力 +23'],['豆干',.08,'饱腹 +26'],['葡萄干',.05,'体力 +25　饱腹 +12'],['苹果',.18,'水分 +16　饱腹 +14'],['干姜片',.025,'冲泡 · 回暖 +32'],['干薄荷叶',.018,'冲泡 · 体力 +30'],['干枣片',.04,'冲泡 · 饱腹 +28　回暖 +16']]
 addItems()
-let defaults=[28,28,29,29,30,31,32,36,53,2,4,5,7,8,10,12,14,15,16,17,18,19,19,19,20,20,21,23,25,26],loadout=kit.map((_,i)=>defaults.filter(x=>x===i).length)
+const torch=kit.length
+kit.push(['手电筒',.18,'L · 近光、远光、关闭'],['折叠铲',.42,'X · 营地挖补给或挖野葱'],['望远镜',.27,'V · 三倍放大观察'])
+let defaults=[torch,torch+1,torch+2,28,28,29,29,30,31,32,36,53,2,4,5,7,8,10,12,14,15,16,17,18,19,19,19,20,20,21,23,25,26],loadout=kit.map((_,i)=>defaults.filter(x=>x===i).length)
 const has=i=>!!loadout[i],weight=()=>loadout.reduce((s,v,i)=>s+v*kit[i][1],.84),stat=k=>loadout.reduce((s,v,i)=>s+v*(kit[i][k]||0),0)
 const presets=[['晴间云',0,0,0,0,12],['山雾',.6,.87,0,0,16],['阵雨',.88,.31,.93,0,24],['云隙光',.29,.08,0,0,20],['飘雪',.69,.37,0,.74,26],['风雪',1,.88,0,1,48],['多云',.55,.23,0,0,18]]
 let T=0,weather={wind:12,cloud:0,fog:0,rain:0,snow:0},dark=0,lamp=false,wi=0,wt=32,forecast=1,weatherMode=-1,degree=3
@@ -729,14 +894,14 @@ const btn=(str,fn,cls='')=>'<button class="'+cls+'" onclick="'+fn+'">'+str+'</bu
 function say(t,d=4){$('msg').textContent=t;messageTime=T+d}
 function alertNote(t){if($('alert'))$('alert').textContent=t}
 function dialog(id,label,title,body,footer='',small=false,closable=true){
-panel=id;$('overlay').className='fill'+(id==='camp'?' sheltered':'');keys={};drag=null;$('overlay').hidden=false;$('hud').hidden=true;$('hero').hidden=true
+if(scopeOn){scopeOn=false;zoom=1}panel=id;$('overlay').className='fill'+(id==='camp'?' sheltered':'');keys={};drag=null;$('overlay').hidden=false;$('hud').hidden=true;$('hero').hidden=true
 $('overlay').innerHTML='<section class="'+(small?'compact':'')+'"><header><div><small>'+label+'</small><h2>'+title+'</h2></div>'+(closable?btn('×','closeUI()','close'):'')+'</header>'+body+'<div id="alert" hidden></div>'+(footer?'<footer>'+footer+'</footer>':'')+'</section>';$('alert').hidden=false}
 function existing(){try{return JSON.parse(localStorage.getItem(saveKey))}catch{return null}}
 function save(){try{localStorage.setItem(saveKey,JSON.stringify({P,loadout,wi,wt,forecast,weatherMode,lamp,checkpoint}))}catch{}}
 function home(){
 panel='home';started=false;auto=false;photo=false;$('overlay').hidden=true;$('hud').hidden=true;$('hero').hidden=false
 $('start').innerHTML=btn('开始游戏　→','begin(false)','hot')+btn('行前整备','prep()')+(existing()?btn('继续行程','begin(true)'):'')+btn('山野手册','journal(0)')+btn('设置','settings()')+btn('兼容启动','compatStart()')
-$('modeInfo').textContent=ready?(safeMode?'兼容模式':'3D 模式'):'直接开始会使用推荐装备'
+$('modeInfo').textContent=ready?(safeMode?'兼容模式':'3D 模式'):'推荐装备含手电筒、折叠铲和望远镜'
 wi=0;dark=0;weather={wind:12,cloud:0,fog:0,rain:0,snow:0};lamp=false}
 function prep(){soundOn();pack(0)}
 function closeUI(){
@@ -744,14 +909,14 @@ if(panel==='pot')stopStove()
 if(!started){home();return}$('hero').hidden=true;panel='';if(atTent||zoom==.79)zoom=1;atTent=false;$('overlay').hidden=true;$('hud').hidden=photo;keys={};lookTime=0;hud()}
 function pack(j=0){group=j
 let items=kit.map(([name,kg,desc],i)=>{
-if(!(j==0?i<8||i==10||i==11:j==1?i>=8&&i<19&&i!=10&&i!=11:j==2?i>=19&&i<28||i>=29&&i<48:i===28||i>=48&&i<wildBase))return ''
-let count=i<19?(has(i)?'✓':'＋'):loadout[i]+' 份'
-return '<div class="item '+(has(i)?'chosen':'')+'" style="border:1px solid var(--line);border-radius:5px;cursor:pointer" onclick="change('+i+',1)"><div class="row"><b>'+name+'</b><strong>'+count+'</strong></div><span>'+desc+'</span><div class="row"><small>'+kg+' kg</small>'+(i>=19?btn('−','event.stopPropagation();change('+i+',-1)','close'):'')+'</div></div>'}).join('')
+if(!(j==0?i<8||i==10||i==11:j==1?i>=torch||i>=8&&i<19&&i!=10&&i!=11:j==2?i>=19&&i<28||i>=29&&i<48:i===28||i>=48&&i<wildBase))return ''
+let count=i<19||i>=torch?(has(i)?'✓':'＋'):loadout[i]+' 份'
+return '<div class="item '+(has(i)?'chosen':'')+'" style="border:1px solid var(--line);border-radius:5px;cursor:pointer" onclick="change('+i+',1)"><div class="row"><b>'+name+'</b><strong>'+count+'</strong></div><span>'+desc+'</span><div class="row"><small>'+kg+' kg</small>'+(i>=19&&i<torch?btn('−','event.stopPropagation();change('+i+',-1)','close'):'')+'</div></div>'}).join('')
 dialog('prep','01　/　LOADOUT','行前整备',tabs(['穿着','装备与露营','即食与饮水','营地速食'],j,'pack')+'<article><div class="grid">'+items+'</div><p class="note">'+['上衣、长裤、鞋各选一件。中层、帽子和手套可叠穿。','基础装备含背包、攀爬扣和便携炉和小锅。所有营地都能按 K 一键点火。','点击加一份，点减号移除。火腿肠、八宝粥和卤蛋也能下锅。','泡面可搭配火腿肠、卤蛋或野菜。每锅用一份水，加热八宝粥无需用水。'][j]+'</p></article>','<div><b>总重 '+weight().toFixed(2)+' kg</b>　保暖 '+stat(3)+'　防雨 '+stat(4)+' / 8<div class="note">负重越大，移动越慢。建议带水、食物和头灯。</div></div><div class="flex">'+btn('推荐搭配','resetPack()')+btn('出发　→','begin(false)','hot')+'</div>')
 }
 function resetPack(){loadout=kit.map((_,i)=>defaults.filter(x=>x===i).length);pack(group)}
 function change(i,by){let a=[[0,1,2],[3,4],[6,7],[12,13]].find(x=>x.includes(i));let pos=$('overlay').querySelector('article').scrollTop
-if(a){a.forEach(k=>loadout[k]=0);loadout[i]=1}else loadout[i]=i>=19?clamp(loadout[i]+by,0,8):1-loadout[i]
+if(a){a.forEach(k=>loadout[k]=0);loadout[i]=1}else loadout[i]=i>=19&&i<torch?clamp(loadout[i]+by,0,8):1-loadout[i]
 pack(group);$('overlay').querySelector('article').scrollTop=pos}
 function tentSpot(i){let z=route[i][0];return i?[path(z)+2.95,z]:[4.38,2.35]}
 function clearTents(){
@@ -782,15 +947,15 @@ function begin(resume,compat=false){if(!ready){launch(resume,compat);return}
 soundOn();let s=resume&&existing();if(!s&&weight()>20)return alertNote('背包容量 20 kg，请减轻负重。')
 clearTents()
 stage=0;P=s?s.P:fresh();if(s){({loadout,wi,wt,forecast,weatherMode,lamp,checkpoint}=s)}else{wi=weatherMode<0?0:weatherMode;wt=31;forecast=1;lamp=false;checkpoint={i:0,loadout:loadout.slice()}}
-foodState();restoreTent();lightZ=-200;started=true;auto=false;goal=19;photo=false;travel=0;pace=0;camH=terrain(P.x,P.z)+1.61;closeUI();say('空格行走　·　G 采摘　·　K 小锅点火　·　C 露营',7);save()
+foodState();restoreTent();lightZ=-200;started=true;auto=false;goal=19;photo=false;travel=0;pace=0;camH=terrain(P.x,P.z)+1.61;closeUI();say('空格行走　·　走近林下野果按 G　·　T 工具',7);save()
 }
 function bars(){return '<div class="bars">'+[['体力','energy'],['温暖','warm'],['饮水','water'],['饱腹','food']].map(([a,k])=>'<div>'+a+' '+round(P[k])+'<i><em style="width:'+P[k]+'%;background:'+(P[k]<26?'#fc8266':'#f6d398')+'"></em></i></div>').join('')+'</div>'}
 function bag(){if(panel==='camp')atTent=true;rustle()
-let str=kit.map(([name,kg,desc],i)=>has(i)&&i>=17?btn('<b>'+name+' × '+loadout[i]+'</b><span>'+desc+'</span>','consume('+i+')','item'):'').join('')
-dialog('bag','PACK　/　'+weight().toFixed(2)+' KG','随身背包',bars()+'<article><div class="row"><strong>'+kit[has(12)?12:13][0]+' · '+(P.camped.length?'已搭建在'+route[P.camped[0]][1]:'已收进背包')+'</strong>'+(P.camped.length?btn('收起帐篷','stowTent()'):'')+'</div><div class="flex"><span>随身小锅 · 一键点火炉</span>'+btn('户外小锅','cookMenu()')+'</div><p>鲜果可直接吃，野菜和速食可下锅。</p><div class="grid">'+(str||'补给已用完')+'</div><p>已穿戴与携带</p>'+kit.slice(0,17).filter((_,i)=>has(i)&&i!==12&&i!==13).map(k=>k[0]).join('　')+'</article>',(atTent?btn('离开帐篷','closeUI()'):btn('扎营与休息','camp()'))+btn(atTent?'回到帐内':'继续行走',atTent?'camp()':'closeUI()','hot'))}
+let str=kit.map(([name,kg,desc],i)=>has(i)&&i>=17&&i<torch?btn('<b>'+name+' × '+loadout[i]+'</b><span>'+desc+'</span>','consume('+i+')','item'):'').join('')
+dialog('bag','PACK　/　'+weight().toFixed(2)+' KG','随身背包',bars()+'<article><div class="row"><strong>'+kit[has(12)?12:13][0]+' · '+(P.camped.length?'已搭建在'+route[P.camped[0]][1]:'已收进背包')+'</strong>'+(P.camped.length?btn('收起帐篷','stowTent()'):'')+'</div><div class="flex"><span>随身小锅 · 一键点火炉</span>'+btn('户外小锅','cookMenu()')+btn('随身工具','toolsMenu()')+'</div><p>鲜果可直接吃，野菜和速食可下锅。</p><div class="grid">'+(str||'补给已用完')+'</div><p>已穿戴与携带</p>'+kit.slice(0,17).filter((_,i)=>has(i)&&i!==12&&i!==13).map(k=>k[0]).join('　')+'</article>',(atTent?btn('离开帐篷','closeUI()'):btn('扎营与休息','camp()'))+btn(atTent?'回到帐内':'继续行走',atTent?'camp()':'closeUI()','hot'))}
 function boost(k,v){P[k]=clamp(P[k]+v,0,100)}
 function nearCamp(){return camps.find(i=>abs(P.z-route[i][0])<6.5)}
-function consume(i){if(!has(i))return
+function consume(i){if(!has(i))return;if(i>=torch)return toolsMenu()
 if(i>=28)return eatItem(i)
 if(i>=25&&(!has(16)||!has(19)||nearCamp()==null))return alertNote('冲泡需要在营地，带上保温壶和一份水。')
 if(i==18){if(nearCamp()==null)return alertNote('请在营地补水。');loadout[19]=max(loadout[19],3)}
@@ -824,9 +989,9 @@ return s+(started?'<circle cx="'+X(P.z)+'" cy="'+Y(P.z)+'" r="10" stroke="white"
 function journal(j=0,i=started?(P.z>=514.48?19:seg(P.z)):0){book=j;picked=i;let body='',ft=btn(started?'返回山径':'返回首页','closeUI()')
 if(j==0){let r=route[i];body=mapSVG()+'<p class="note">沿线示意　<span style="color:#8dddcb">● 营地</span>　 <span style="color:#ff9c87">◇ 事故关联区域</span>　○ 当前位置　·　点地名查看，距离与高程已压缩</p><h3>'+r[1]+'</h3><p>'+r[4]+'</p>'
 if(started)ft+=btn('沿径走到这里','go('+i+')','hot')}
-if(j==1)body='<p>已记录 '+P.plants.length+' / '+flora.length+'　·　接近植物会自动登记，也可按 E 细看。花叶为识别示意，不代表同季开花。</p><div class="grid">'+flora.map(([z,name,band,desc],k)=>'<div class="item"><small>'+(P.plants.includes(k)?'✓ 已记录':'○ '+route[seg(z)][1])+'</small><br><b>'+name+'</b><span>'+band+' · '+desc+'</span></div>').join('')+'</div><p>上面 16 种植物只作观察。下列食材是独立的游戏采摘点，不代表当地真实分布或野外食用依据。</p><h3>可采摘食材</h3><div class="grid">'+wild.map(([name],i)=>'<div class="item"><b>'+name+'</b><span>'+(i<5?'可直接吃 · 可煮果茶':'营地煮汤、加面或烩饭')+'</span><small>背包 × '+(loadout[wildBase+i]||0)+'</small></div>').join('')+'</div><p>仅限虚拟采摘。</p>'
+if(j==1)body='<p>已记录 '+P.plants.length+' / '+flora.length+'　·　接近植物会自动登记，也可按 E 细看。花叶和海拔分布为游戏演绎。走到林下或草坡，靠近野果按 G。野猕猴桃与山葡萄攀附树干，山楂长在分枝小树上。</p><div class="grid">'+flora.map(([z,name,band,desc],k)=>'<div class="item"><small>'+(P.plants.includes(k)?'✓ 已记录':'○ '+route[seg(z)][1])+'</small><br><b>'+name+'</b><span>'+band+' · '+desc+'</span></div>').join('')+'</div><p>上面 16 种植物只作观察。下列食材是独立的游戏采摘点，不代表当地真实分布或野外食用依据。</p><h3>可采摘食材</h3><div class="grid">'+wild.map(([name],i)=>'<div class="item"><b>'+name+'</b><span>'+(i<5?'可直接吃 · 可煮果茶':'营地煮汤、加面或烩饭')+'</span><small>背包 × '+(loadout[wildBase+i]||0)+'</small></div>').join('')+'</div><p>仅限虚拟采摘。</p>'
 if(j==2)body='<p>◇ 标注事故相关区域，不代表精确遇难位置。现实鳌太线禁止违规穿越。</p>'+events.map(([k,date,name,desc,source,url],idx)=>'<div class="rule"><small>'+date+'　'+(P.notes.includes(idx)?'已途经':'区域记录')+'</small><h3>'+name+'</h3><p>'+desc+'</p><div class="row"><a rel="noopener noreferrer" target="_blank" href="'+url+'">'+source+' ↗</a>'+btn('查看区域','journal(0,'+k+')')+'</div></div>').join('')
-if(j==3)body='<h3>从林线到拔仙台</h3><p>沿山脊探索，在绳段按 E 扣住绳索。沿途有四处可搭帐篷的平地，出发营地已有帐篷。按 R 收起帐篷，走出营地也会自动收回。到达终点后仍可以自由探索。</p><p>按空格自动沿径行走或停下。WASD 移动，Shift 加速，拖动鼠标或按方向键看四周，滚轮拉近。E 交互，M 路线，B 背包，G 采摘，K 在营地一键点火，C 搭建或进入帐篷，R 收帐，F 头灯，H 隐藏界面，Esc 暂停。</p><p>留意饮水、体力和保暖。用背包补给，停下恢复体力，天气恶化时可在营地休息。刷新页面后，可从首页继续行程。</p><p>地形、里程、天气、物品效果与生理数值均为游戏设计。游戏中的帐篷、绳索和路标不代表实地设施。禁止据此开展实地穿越或辨认食用植物。</p><p>资料参考　<a href="https://www.forestry.gov.cn/c/www/ztq/13099.jhtml" target="_blank" rel="noreferrer">国家林草局</a>　<a href="https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201411/P020240923636224295524.pdf" target="_blank" rel="noreferrer">太白山志</a>　<a href="https://www.biodiversity-science.net/CN/Y2009/V17/I1/19" target="_blank" rel="noreferrer">太白山南坡植被资料</a></p>'
+if(j==3)body='<h3>从林线到拔仙台</h3><p>沿山脊探索，在绳段按 E 扣住绳索。沿途有四处可搭帐篷的平地，出发营地已有帐篷。按 R 收起帐篷，走出营地也会自动收回。到达终点后仍可以自由探索。</p><p>按空格自动沿径行走或停下。WASD 移动，Shift 加速，拖动鼠标或按方向键看四周，滚轮拉近。E 交互，M 路线，B 背包，G 采摘，K 在营地一键点火，C 搭建或进入帐篷，R 收帐，T 工具，L 手电筒，X 折叠铲，V 望远镜，F 头灯，H 隐藏界面，Esc 暂停。</p><p>留意饮水、体力和保暖。用背包补给，停下恢复体力，天气恶化时可在营地休息。刷新页面后，可从首页继续行程。</p><p>地形、里程、天气、物品效果与生理数值均为游戏设计。游戏中的帐篷、绳索和路标不代表实地设施。禁止据此开展实地穿越或辨认食用植物。</p><p>资料参考　<a href="https://www.forestry.gov.cn/c/www/ztq/13099.jhtml" target="_blank" rel="noreferrer">国家林草局</a>　<a href="https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201411/P020240923636224295524.pdf" target="_blank" rel="noreferrer">太白山志</a>　<a href="https://www.biodiversity-science.net/CN/Y2009/V17/I1/19" target="_blank" rel="noreferrer">太白山南坡植被资料</a></p>'
 dialog('journal','FIELD NOTES','山野手册',tabs(['路线图','植物图鉴','山难纪事','操作与资料'],j,'journal')+'<article>'+body+'</article>',ft)}
 function settings(){
 dialog('settings','OPTIONS','环境与声音','<article><p>山间天气　·　动态模式会自行变化</p><div class="flex">'+['动态',...presets.map(v=>v[0])].map((v,i)=>btn(v,'setWeather('+(i-1)+')',weatherMode==i-1?'chosen':'')).join('')+'</div><div class="rule">'+['总音量','风雨环境','心跳与呼吸','脚步与装备'].map((v,i)=>'<label class="row">'+v+'<input type="range" min="0" max="1" step=".01" value="'+volume[i]+'" oninput="vol('+i+',this.value)"></label>').join('')+'</div><p>画面精度</p><div class="flex">'+[.6,.8,1].map((v,i)=>btn(['流畅','均衡','精细'][i],'quality='+v+';resize();settings()',quality==v?'chosen':'')).join('')+'</div></article>',(started?btn('保存并返回首页','save();home()')+btn('返回营地','recover()'):'')+btn('完成','closeUI()','hot'),true)}
@@ -834,7 +999,7 @@ function vol(i,v){volume[i]=+v;soundOn();if(bus)[bus,airbus,bodybus,stepbus][i].
 function setWeather(i){weatherMode=i;if(i>=0)wi=i;wt=18;settings()}
 function recover(){stage=0;let i=checkpoint?.i??0;P.z=route[i][0];P.x=path(P.z);P.yaw=0;P.pitch=0;P.time=410;P.energy=P.warm=P.water=P.food=100;P.hr=75;if(checkpoint)loadout=checkpoint.loadout.slice();foodState();if(P.camped.length&&P.camped[0]!==i){clearTents();P.camped=[]}camH=terrain(P.x,P.z)+1.6;auto=false;goal=19;closeUI();save();say('已返回 '+route[i][1])}
 function rope(){return ropes.find(([a,b])=>P.z>=a-1.4&&P.z<b-.05)}
-function nearby(){return flora.findIndex(([z],i)=>hypot(z-P.z,path(z)+(i%2?-1:1)*1.94-P.x)<3.65)}
+function nearby(){return flora.findIndex(([z],i)=>hypot(z-P.z,herbBanks[i]-P.x)<5.9)}
 function act(){
 if(panel)return
 if(stage)return;let line=rope(),i=nearby(),e=events.findIndex(a=>abs(route[a[0]][0]-P.z)<4)
@@ -895,11 +1060,11 @@ let j=seg(P.z),k=P.z>=514.48?19:j,idx=auto?goal:min(19,k+1),target=route[idx],d=
 $('loc').innerHTML='<small>秦 岭　/　'+pad(k+1)+'　—　20</small><h3>'+route[k][1]+'　<span class="nums">'+round(profile(P.z,3))+' m</span></h3>'
 $('met').innerHTML='<b>'+presets[wi][0]+'　'+degree+' °C　'+clock()+'</b><br>风速 '+round(weather.wind)+' km/h　'+(weatherMode<0?'稍后 '+presets[forecast][0]:'固定天气')
 $('compass').innerHTML='<b>'+(auto?'沿径行走':'前方山径')+'　<span style="display:inline-block;color:var(--gold);transform:rotate('+a+'rad)">↑</span></b><br>'+target[1]+'　'+round(abs(d))+' m'
-$('vitals').innerHTML='<span style="color:#ffac90">♥</span> '+round(P.hr)+' bpm　·　'+weight().toFixed(1)+' kg　'+(lamp?'头灯亮':'')+bars()
+$('vitals').innerHTML='<span style="color:#ffac90">♥</span> '+round(P.hr)+' bpm　·　'+weight().toFixed(1)+' kg　'+(lamp?'头灯 ':'')+(['','手电近光','手电远光'][P.beam]||'')+bars()
 let l=rope(),i=nearby(),e=events.findIndex(a=>abs(route[a[0]][0]-P.z)<4),c=nearCamp()
 $('action').innerHTML=stage?'正在沿绳攀爬':l?'<kbd>E</kbd>　扣绳攀爬 · 需 17 体力':e>=0?'<kbd>E</kbd>　查看山难纪事':i>=0?'<kbd>E</kbd>　观察 '+flora[i][1]:c!=null?'<kbd>C</kbd>　'+(P.camped.includes(c)?'进入营地':'搭建帐篷'):''
 if(T>messageTime)$('msg').textContent=P.warm<24?'温暖不足　·　C 露营 / B 补给':P.water<24?'饮水不足　·　B 打开背包':P.food<24?'饱腹不足　·　B 打开背包':dark>.56&&!lamp&&has(15)?'按 F 打开头灯':''
-let o=nearestCrop();$('pluck').hidden=!o;if(o)$('pluck').textContent='G 摘'+wild[o.type][0];$('kitchen').hidden=c==null;
+let o=nearestCrop();$('pluck').hidden=!o;if(o)$('pluck').textContent='G 摘'+wild[o.type][0]+(o.type===7&&has(torch+1)?' · X 挖双份':'');$('kitchen').hidden=c==null;
 $('stow').hidden=!P.camped.length;$('walk').textContent=auto?'停下':'沿径走'}
 let drops=Array.from({length:750},()=>[R(),R(),R(),R()])
 function effects(){
@@ -909,22 +1074,91 @@ if(weather.rain+weather.snow>.04){
 for(let [rain,q] of [[true,weather.rain],[false,weather.snow]]){
 for(let j=0;j<q*665;j++){let [a,b,f,h]=drops[j],x=((a+10-T*.00065*weather.wind*(1+f)*cos(camYaw)+.02*sin(T+h*8)-camYaw*.32)%1+1)%1*W,y=((b+.46*camPitch+3+T*(rain?1.27:.132)*(.61+f))%1)*H
 ctx.fillStyle=ctx.strokeStyle='rgba(238,248,255,'+(.12+h*(rain?.25:.63))+')';ctx.beginPath();if(rain){ctx.moveTo(x,y);ctx.lineTo(x+6*cos(camYaw),y-13-f*20);ctx.stroke()}else{ctx.arc(x,y,.44+2.2*f,0,TAU);ctx.fill()}}}}
-if(inside())ctx.restore();if(!started||photo||panel)return
-function label(x,y,z,text,col){let v=project(x,y,z);if(!v)return;let [a,b]=v;if(b<105||b>H-110)return;ctx.font='600 13px -apple-system,sans-serif';ctx.textAlign='center';ctx.fillStyle='#071824b8';let r=ctx.measureText(text).width/2+10;ctx.fillRect(a-r,b-20,r*2,27);ctx.fillStyle=col;ctx.fillText(text,a,b-2);ctx.beginPath();ctx.moveTo(a-4,b+7);ctx.lineTo(a+4,b+7);ctx.lineTo(a,b+13);ctx.fill()}
-for(let o of spots)if(!P.gathered[o.id]&&hypot(o.x-P.x,o.z-P.z)<9)label(o.x,o.y+(o.type<5?1.05:.69),o.z,'G　'+wild[o.type][0],'#ddff99')
-flora.forEach(([z,name],i)=>{let x=path(z)+(i%2?-1:1)*1.94,d=hypot(P.z-z,P.x-x);if(d<9&&d>1.3)label(x,terrain(x,z)+(i<3?2.15:.85),z,'❧  '+name,'#d0f5b9')})
+if(inside())ctx.restore();equipmentView(ctx,W,H);if(!started||photo||panel)return
+let nearest=nearestCrop();function label(x,y,z,text,col){let v=project(x,y,z);if(!v)return;let [a,b]=v;if(b<105||b>H-110)return;ctx.font='600 13px -apple-system,sans-serif';ctx.textAlign='center';ctx.fillStyle='#071824b8';let r=ctx.measureText(text).width/2+10;ctx.fillRect(a-r,b-20,r*2,27);ctx.fillStyle=col;ctx.fillText(text,a,b-2);ctx.beginPath();ctx.moveTo(a-4,b+7);ctx.lineTo(a+4,b+7);ctx.lineTo(a,b+13);ctx.fill()}
+for(let o of spots){
+ if(P.gathered[o.id])continue
+ let dist=hypot(o.x-P.x,o.z-P.z),can=nearest===o
+ if(dist<(scopeOn?19:5.6))label(o.x,o.y+min(1.8,heights[o.type]+.21),o.z,(can?'G　':'')+wild[o.type][0]+(can?'':' · '+dist.toFixed(1)+' m'),can?'#ddff99':'#e2dfc8')
+}
+flora.forEach(([z,name],i)=>{let x=herbBanks[i],d=hypot(P.z-z,P.x-x);if(d<(scopeOn?19:4.8)&&d>1.3)label(x,terrain(x,z)+(i<3?2.15:.85),z,'❧  '+name,'#d0f5b9')})
 route.forEach(([z,name],i)=>{if(abs(z-P.z)>23||abs(z-P.z)<2)return;let x=path(z)+1.75;label(x,terrain(x,z)+2.71,z,(events.some(e=>e[0]==i)?'◇  ':'')+name+(camps.includes(i)?' · 营地':''),'#ffd28c')})
 }
-function toggleWalk(){auto=!auto;goal=19;lookTime=0;if(auto)say('沿径行走　·　按空格停下',2)}
-function light(){if(has(15))lamp=!lamp;else say('没有携带头灯')}
+function toggleWalk(){if(scopeOn){scopeOn=false;zoom=1}auto=!auto;goal=19;lookTime=0;if(auto)say('沿径行走　·　按空格停下',2)}
+let scopeOn=false,digAt=-5
+function toolsMenu(){
+ if(scopeOn){scopeSwitch();return}
+ auto=false
+ let o=nearestCrop(),i=nearCamp(),spot=o?.type===7?'可挖取野葱 × 2':i==null?'在营地挖补给，或去草坡找野葱':P.caches[i]?'这处营地已挖过':route[i][1]+' · 可挖出一份密封补给'
+ let cards=[[torch,'L','手电筒',['打开近光','切换远光','关闭手电'][P.beam],'torchSwitch()'],[torch+1,'X','折叠铲',spot,'dig()'],[torch+2,'V','望远镜',scopeOn?'收起望远镜':'3 倍放大 · 观察林下植物','scopeSwitch()'],[15,'F','头灯',lamp?'关闭头灯':'开启头灯 · 照亮脚下','light()']]
+ dialog('tools','FIELD KIT　/　'+weight().toFixed(2)+' KG','随身工具','<article><div class="grid">'+cards.map(([n,key,name,note,fn])=>'<button class="item" '+(has(n)?'onclick="closeUI();'+fn+'"':'disabled')+'><small>'+key+'　/　'+kit[n][1]+' kg</small><br><b>'+name+'</b><span>'+(has(n)?note:'未携带 · 行前整备中可选')+'</span></button>').join('')+'</div><p>每个营地有一处物资埋藏点。手电跟随视线，拖动画面查看四周。</p></article>',btn('返回山径','closeUI()','hot'),true)
+}
+function switchSound(){if(ac){let t=ac.currentTime;burst(stepbus,t,.048,2850,1,.32,.26,.002,740);thud(stepbus,t+.031,430,.12,.06,.16)}}
+function torchSwitch(){
+ if(!has(torch))return say('未携带手电筒')
+ P.beam=(P.beam+1)%3;switchSound();save()
+ say(['已关闭手电筒','手电筒 · 近光　再按 L 切远光','手电筒 · 远光　再按 L 关闭'][P.beam],2)
+}
+function scopeSwitch(){
+ if(!has(torch+2))return say('未携带望远镜')
+ auto=false;scopeOn=!scopeOn;zoom=scopeOn?3:1;rustle();say(scopeOn?'3× 望远镜　·　拖动观察，V 收起':'望远镜已收起',2)
+}
+function dig(){
+ if(!has(torch+1))return say('未携带折叠铲')
+ if(T-digAt<1.18)return
+ let o=nearestCrop(),onion=o?.type===7,i=nearCamp()
+ if(!onion&&(i==null||P.caches[i]))return say(i==null?'到营地挖补给，或走近野葱再用铲子':'这里已经挖过了，每处营地有一份补给')
+ if(P.energy<4)return say('体力不足，先休息一下')
+ let n=onion?wildBase+7:[30,28,29,20,31][camps.indexOf(i)],qty=onion?2:1
+ if(weight()+kit[n][1]*qty>20)return say('背包已满，先腾出位置')
+ auto=false;scopeOn=false;zoom=1;digAt=T;P.pitch=-.41;lookTime=T+2.2
+ if(onion){P.gathered[o.id]=1;lightZ=-200}else P.caches[i]=true
+ boost('energy',-3);loadout[n]+=qty
+ if(ac)for(let d of [.22,.72]){let t=ac.currentTime+d;thud(stepbus,t,142,.18,.19,.17);burst(stepbus,t,.36,1770,.8,.34,.19,.01,320);burst(stepbus,t+.12,.24,3790,1,.09,.28,.018,975)}
+ save();say('挖到'+kit[n][0]+' × '+qty+'　·　已放入背包　体力 −3',3.3);hud()
+}
+function equipmentView(g,W,H){
+ if(!started||panel||photo)return
+ if(P.beam){
+  let far=P.beam===2
+  g.save()
+  let b=g.createRadialGradient(W*.5,H*.5,2,W*.5,H*.5,H*(far?.18:.46))
+  b.addColorStop(0,far?'#fff4cd38':'#ffdd9a21');b.addColorStop(.69,'#ffe4b415');b.addColorStop(1,'#fff5e300')
+  g.fillStyle=b;g.fillRect(0,0,W,H);g.restore()
+ }
+ if(scopeOn){
+  g.save();g.beginPath();g.rect(0,0,W,H);let r=min(W,H)*.434
+  g.moveTo(W*.5+r,H*.5);g.arc(W*.5,H*.5,r,0,TAU)
+  g.fillStyle='rgba(3,9,10,.92)';g.fill('evenodd')
+  g.fillStyle='#fff9dcbb'
+  for(let j=-4;j<=4;j++)if(j){g.fillRect(W*.5+j*13,H*.5-4,1,8);g.fillRect(W*.5-4,H*.5+j*13,8,1)}
+  g.restore()
+ }
+ let t=T-digAt
+ if(t<1.17){
+  let phase=min(1,t/.98),q=sin(phase*TAU)**2
+  g.save();g.translate(W*.66,H*(1.08+.15*q+.51*(1-min(1,t/.14,(1.17-t)/.23))));g.rotate(-.53+.25*q);g.scale(H/840,H/840)
+  function poly(pts,col){g.fillStyle=col;g.beginPath();for(let v of pts)g.lineTo(...v);g.closePath();g.fill()}
+  let l=g.createLinearGradient(-62,0,62,0)
+  ;['#283038','#7f898d','#414c52','#343a42','#8c9596','#222c31'].forEach((c,i)=>l.addColorStop(i/5,c))
+  poly([[-52,-262],[-63,-362],[-46,-385],[0,-422],[46,-385],[63,-362],[52,-262]],l)
+  poly([[-57,-363],[0,-416],[57,-363],[0,-425]],'#c9c7ba')
+  g.fillStyle='#202a2b';g.fillRect(-13,-310,26,400);g.fillStyle='#48555a';g.fillRect(-8,-304,6,355)
+  g.fillStyle='#ca682e';g.fillRect(-17,-266,34,33);g.fillRect(-14,-130,28,70)
+  g.fillStyle='#151b1c';for(let j=0;j<6;j++)g.fillRect(-17,-130+10*j,34,5)
+  g.restore()
+ }
+}
+function light(){if(has(15)){lamp=!lamp;switchSound();save();say(lamp?'头灯已打开':'头灯已关闭',2)}else say('没有携带头灯')}
 function input(e){
 if(e.metaKey||e.ctrlKey||e.altKey)return
 let k=e.code;if(k==='Space'||k.startsWith('Arrow'))e.preventDefault()
 if(e.repeat)return
 if(k==='KeyK'&&started&&['','camp','bag','pot'].includes(panel)){if(panel==='pot')toggleStove();else cookMenu();return}
 if(k==='KeyR'&&started&&(!panel||panel==='camp'||panel==='bag')){stowTent();return}
+if(panel==='tools'&&k==='KeyT'){closeUI();return}
 if(panel){if(k==='Escape'&&panel!=='home'&&!(panel==='end'&&!P.finished)||panel==='journal'&&k==='KeyM'||panel==='bag'&&k==='KeyB'||panel==='camp'&&k==='KeyC')closeUI();return}
-keys[k]=true;let fn={KeyG:gather,KeyM:()=>journal(0),KeyB:bag,KeyC:camp,KeyE:act,KeyF:light,Space:toggleWalk,Escape:settings,KeyH:()=>{$('hud').hidden=photo=!photo}}
+keys[k]=true;let fn={KeyL:torchSwitch,KeyT:toolsMenu,KeyX:dig,KeyV:scopeSwitch,KeyG:gather,KeyM:()=>journal(0),KeyB:bag,KeyC:camp,KeyE:act,KeyF:light,Space:toggleWalk,Escape:settings,KeyH:()=>{$('hud').hidden=photo=!photo}}
 if(fn[k])fn[k]()}
 addEventListener('keydown',input);addEventListener('keyup',e=>keys[e.code]=false)
 addEventListener('blur',()=>{keys={};drag=null;if(started){save();auto=false}if(ac)ac.suspend()})
@@ -933,8 +1167,8 @@ let scene=$('scene')
 scene.onpointerdown=e=>{if(panel)return;drag=[e.clientX,e.clientY];scene.setPointerCapture(e.pointerId);soundOn()}
 scene.onpointermove=e=>{if(!drag||panel)return;P.yaw+=(e.clientX-drag[0])*.004/zoom;P.pitch=clamp(P.pitch-(e.clientY-drag[1])*.004/zoom,-1.3,1.3);drag=[e.clientX,e.clientY];lookTime=T+3}
 scene.onlostpointercapture=scene.onpointerup=()=>drag=null
-scene.onwheel=e=>{if(!panel)zoom=clamp(zoom-e.deltaY*.001,.8,2.3)}
-$('tools').innerHTML='<button id="pluck" hidden onclick="gather()">G 采摘</button><button id="kitchen" hidden onclick="cookMenu()">K 小锅点火</button><button id="walk" onclick="toggleWalk()">沿径走</button>'+btn('M 地图','journal()')+btn('B 背包','bag()')+btn('C 露营','camp()')+'<button id="stow" hidden onclick="stowTent()">R 收帐</button>'+btn('设置','settings()')
+scene.onwheel=e=>{if(!panel&&!scopeOn)zoom=clamp(zoom-e.deltaY*.001,.8,2.3)}
+$('tools').innerHTML='<button id="pluck" hidden onclick="gather()">G 采摘</button><button id="kitchen" hidden onclick="cookMenu()">K 小锅点火</button><button id="walk" onclick="toggleWalk()">沿径走</button>'+btn('M 地图','journal()')+btn('B 背包','bag()')+btn('T 工具','toolsMenu()')+btn('C 露营','camp()')+'<button id="stow" hidden onclick="stowTent()">R 收帐</button>'+btn('设置','settings()')
 let last=0,uiTime=0,saveTime=0,frameTime=-1
 function frame(t){
 let playing=started&&!panel&&!document.hidden
